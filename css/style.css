@@ -1,0 +1,259 @@
+:root {
+    color-scheme: dark;
+    --bg: #050507;
+    --ink: #f4f6fb;
+    --soft: #b3bac8;
+    --line: #ffffff3d;
+    --ember: #ff7a45
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.5 Saira, "DIN Alternate", "Segoe UI", sans-serif;
+    overflow-x: clip
+}
+
+h1, h2, p, ul {
+    margin: 0;
+    padding: 0
+}
+
+ul {
+    list-style: none
+}
+
+main {
+    position: relative;
+    cursor: default;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 32px max(4vw, 20px) max(32px, env(safe-area-inset-bottom))
+}
+
+canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    touch-action: pan-y
+}
+
+main::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 46%;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(#05050700, #050507d9 62%)
+}
+
+.text {
+    pointer-events: none
+}
+
+.row {
+    pointer-events: auto
+}
+
+h1 {
+    font-size: clamp(50px, min(10.5vw, 19svh), 176px);
+    font-weight: 600;
+    line-height: .92;
+    letter-spacing: -.035em;
+    margin-left: -.04em
+}
+
+h1 span {
+    display: block
+}
+
+.row {
+    display: grid;
+    grid-template-columns:minmax(0, 6fr) minmax(0, 4fr) minmax(0, 3fr);
+    gap: 32px 48px;
+    margin-top: clamp(28px, 4.5svh, 48px);
+    align-items: start
+}
+
+.role {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3
+}
+
+.about {
+    color: var(--soft);
+    margin-top: 6px;
+    max-width: 32em
+}
+
+h2 {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--soft);
+    margin-bottom: 12px
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px
+}
+
+/* Contacts: four in a row or two by two, never three and one */
+.contact {
+    container-type: inline-size
+}
+
+.links {
+    display: grid;
+    grid-template-columns:1fr 1fr;
+    gap: 10px;
+    max-width: 360px;
+    margin-top: 22px
+}
+
+@container (min-width:530px) {
+    .links {
+        grid-template-columns:repeat(4, max-content);
+        max-width: none
+    }
+}
+
+.links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 23px;
+    border: 1px solid var(--line);
+    background: #050507b3;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background .2s, color .2s, border-color .2s
+}
+
+.links a:first-child, .links a:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #050507
+}
+
+.links a:first-child:hover {
+    background: var(--ember);
+    border-color: var(--ember)
+}
+
+.links svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+    flex: none
+}
+
+:focus-visible {
+    outline: 2px solid var(--ember);
+    outline-offset: 3px
+}
+
+.tags li {
+    padding: 4px 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #050507b3
+}
+
+.jobs li {
+    padding: 0;
+    border: 0;
+    background: none
+}
+
+.jobs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    border: 1px solid #3a4050;
+    border-radius: 8px;
+    background: #262a35;
+    color: inherit;
+    font-size: 19px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s, color .2s, border-color .2s
+}
+
+.jobs a:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #050507
+}
+
+.jobs svg {
+    width: 27px;
+    height: 27px;
+    fill: currentColor;
+    flex: none
+}
+
+@media (max-width: 900px) {
+    .row {
+        grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)
+    }
+
+    .row > :first-child {
+        grid-column: 1/-1
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding-top: 40svh
+    }
+
+    main::after {
+        height: 62%
+    }
+
+    h1 {
+        font-size: clamp(48px, 16.5vw, 84px)
+    }
+
+    .row {
+        grid-template-columns:minmax(0, 1fr);
+        gap: 26px
+    }
+
+    .links {
+        max-width: none
+    }
+
+    .jobs a {
+        padding: 8px 12px;
+        gap: 8px;
+        font-size: 17px
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important
+    }
+}

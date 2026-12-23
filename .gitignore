@@ -1,0 +1,7 @@
+# Folders
+.idea
+
+# OS files
+[Tt]humbs.db
+[Dd]esktop.ini
+*.DS_Store
