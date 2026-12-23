@@ -172,6 +172,7 @@ h2 {
     outline-offset: 3px
 }
 
+.tags:not(.jobs){max-width:330px}
 .tags li {
     padding: 4px 13px;
     border: 1px solid var(--line);
